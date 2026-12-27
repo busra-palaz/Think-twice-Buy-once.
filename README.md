@@ -17,8 +17,8 @@ This is a personal project for budget planning which I built with contributions 
 
 ## How to Use
 
-1. Save the HTML code as "Think twice, buy once..html".
-2. Open "Think twice, buy once..html" directly in any modern web browser—no installation, server, or build step is required.
+1. Download the HTML file.
+2. Open "Think-twice-Buy-once.html" directly in any web browser: no need for installation, server, or build step.
 ---
 
 ## Privacy & Storage
