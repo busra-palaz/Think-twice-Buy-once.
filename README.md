@@ -1,5 +1,5 @@
 # Think twice, Buy once: Planning your budget wisely can lift the weight off you.
-
+Built as a single-file HTML project with Gemini contributions.
 ## Features
 
 - **Trap Categories & Collapsible Patterns** - Browse through the various behavioural spending traps within *Pricing*, *Psychology*, *Second-hand* and *Friction*. You can use the **Patterns** heading or the **Collapse / Expand** button to clean up the page.
@@ -31,6 +31,7 @@ All budget items,values,goals and checklists are stored locally in your browsers
 
 ## References
 Ariely, D., & Kreisler, J. (2017). Dollars and sense: How we misthink money and how to spend smarter.; Lindstrom, S. (n.d.). The Minimalist Budget: A Practical Guide on How to Save Money, Spend Less and Live More With a Minimalist Lifestyle.
+A html website is designed with Gemini contributions.
 
 ## Contact & About
 
