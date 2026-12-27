@@ -36,5 +36,3 @@ Ariely, D., & Kreisler, J. (2017). Dollars and sense: How we misthink money and 
 - **Owner:** Busra Palaz
 - **Contact:** busrapalaz.00@gmail.com
 - **About:** Single-file decision portal built to pair behavioral pricing checks with practical second-hand planning.
-Single-file decision portal built to pair behavioral pricing checks with practical second-hand planning.
-
