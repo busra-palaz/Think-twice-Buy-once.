@@ -1,27 +1,18 @@
 # Think twice, Buy once: Planning your budget wisely can lift the weight off you.
 
-A quiet, single-file decision portal designed to pair behavioral pricing checks with practical second-hand planning. It helps you pause before spending, spot common pricing traps, compare new versus used baselines, and track your monthly budget locally in your browser.
-
----
-
 ## Features
 
-- **Trap Categories & Collapsible Patterns:** Browse behavioral spending traps across *Pricing*, *Psychology*, *Second-hand*, and *Friction*. Use the **Patterns** heading or the **Collapse / Expand** button to hide or show the entire section cleanly.
-- **Purchase Checklist Gate:** A 6-item checklist based on *Dollars and Sense* and minimalist budgeting principles. Checking at least 2 items unlocks the ability to add an item to your plan; checking item #6 (*Passed a 24 to 48 hour pause*) skips the waiting window.
-- **Price Comparison Tool:** Compare the claimed original price (anchor), current asking price, and typical second-hand price to see real savings while ignoring percentage-off anchors.
-- **Quality Checks:** Evaluate durability, repairability, timelessness, and seller transparency to assign a trust score (`Q:0/4` to `Q:4/4`) to the next item added.
-- **Quick Scenario Quiz:** Practice identifying cognitive biases and pricing traps with short real-world prompts.
-- **Budget Plan & Dashboard:**
-  - Tracks monthly budget, remaining balance, second-hand ratio, and total item count.
-  - Supports custom categories via **Other**.
-  - Displays a progress bar and category spending donut chart with condition filters (*All*, *Second-hand*, *New*).
-  - Optional hourly income field calculates how many work hours an item costs.
-- **Print Summary:** Prints your *Checks*, *Plan*, and *Notes* cleanly with the active or most recent item name as the document title.
-- **Export / Import (JSON):**
-  - **Export checklist & plan:** Downloads only the active checklist states and plan data as `think-twice-buy-once-checklist-plan-<item>-<date>.json`.
-  - **Export backup:** Downloads a full backup including goals, values, budget, and items as `think-twice-buy-once-backup-<date>.json`.
-  - **Import backup:** Recognizes and restores both full backups and checklist & plan exports.
-
+- **Trap Categories & Collapsible Patterns** - Browse through the various behavioural spending traps within *Pricing*, *Psychology*, *Second-hand* and *Friction*. You can use the **Patterns** heading or the **Collapse / Expand** button to clean up the page.
+- **Purchase Checklist Gate** - This is a 6 point checklist (based on Dollars and Sense + Minimalism). If you tick 2+ then you can add an item. Ticking #6 (Passed a 24 to 48 hour pause) means you skip the wait.
+- **Price Comparison Tool** - Compare the Original Price (Anchor), Asking Price and Second Hand Price to see what the real saving is (don’t get caught out by % off Anchors).
+- **Quality Checks** - Look at Durability/Repairable/Timeless and Seller honesty. Give the next item a Q rating (`Q:0/4` to `Q:4/4`).
+- **Quick Scenarios** - Practice identifying Cognitive Biases and Pricing Traps with some quick scenarios.
+- - **Budget Plan & Dashboard:** tracks the monthly budget, the balance left, the % second hand and the number of items. You can add other categories using **Other**. Shows a progress bar and a donut chart (of what you have spent in each category) with filter conditions (All, Second Hand, New). An optional hourly rate shows how many hours you need to work for that item.
+- **Print summary:** prints out your *Checks*, *Plan* & *Notes* nicely with the name of the item (or last item) as the title.
+- **Export / Import (JSON)**
+	- **Export Checklist & Plan:** downloads the current state of the checklist and plan as `think-twice-buy-once-checklist-plan-<item>-<date>.json`
+	- **Export Backup:** downloads all the data (goals, values, budget, items) as `think-twice-buy-once-backup-<date>.json`
+	- **Import Backup:** recognises either a backup file or a checklist & plan export.
 ---
 
 ## How to Use
@@ -34,7 +25,7 @@ A quiet, single-file decision portal designed to pair behavioral pricing checks 
 
 ## Privacy & Storage
 
-All budget items, values, goals, and checklist preferences are stored locally in your browser's `localStorage` under the key `thinkTwiceBuyOnceVertical`. Nothing is uploaded to an external server. Clearing your browser data will erase saved items, so use **Export backup (.json)** regularly.
+All budget items,values,goals and checklists are stored locally in your browsers `localStorage` under the key `thinkTwiceBuyOnceVertical`. Nothing gets uploaded to a server. If you clear your browser’s data then all this info will be lost. Use **Export backup (.json)** often.
 
 ---
 
@@ -43,7 +34,7 @@ Ariely, D., & Kreisler, J. (2017). Dollars and sense: How we misthink money and 
 
 ## Contact & About
 
-- **Owner:** Busra Palaz (Ankara, Turkey)
+- **Owner:** Busra Palaz
 - **Contact:** busrapalaz.00@gmail.com
 - **About:** Single-file decision portal built to pair behavioral pricing checks with practical second-hand planning.
 Single-file decision portal built to pair behavioral pricing checks with practical second-hand planning.
