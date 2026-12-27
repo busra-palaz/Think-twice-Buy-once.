@@ -1,5 +1,5 @@
 # Think twice, Buy once: Planning your budget wisely can lift the weight off you.
-This is a personal project for budget planning and I built with contributions from Gemini.
+This is a personal project for budget planning which I built with contributions from Gemini.
 ## Features
 
 - **Trap Categories & Collapsible Patterns** - Browse through the various behavioural spending traps within *Pricing*, *Psychology*, *Second-hand* and *Friction*. You can use the **Patterns** heading or the **Collapse / Expand** button to clean up the page.
