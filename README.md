@@ -1,4 +1,4 @@
-# Think-twice-Buy-once: Planning your budget wisely can lift the weight off you.
+# Think twice, Buy once: Planning your budget wisely can lift the weight off you.
 
 A quiet, single-file decision portal designed to pair behavioral pricing checks with practical second-hand planning. It helps you pause before spending, spot common pricing traps, compare new versus used baselines, and track your monthly budget locally in your browser.
 
