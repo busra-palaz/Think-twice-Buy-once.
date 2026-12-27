@@ -17,10 +17,8 @@ Built as a single-file HTML project with Gemini contributions.
 
 ## How to Use
 
-1. Save the HTML code as `index.html`.
-2. Open `index.html` directly in any modern web browser—no installation, server, or build step is required.
-3. (Optional) Host it for free on GitHub Pages, Netlify Drop, Cloudflare Pages, or Vercel.
-
+1. Save the HTML code as "Think twice, buy once..html".
+2. Open "Think twice, buy once..html" directly in any modern web browser—no installation, server, or build step is required.
 ---
 
 ## Privacy & Storage
@@ -31,7 +29,7 @@ All budget items,values,goals and checklists are stored locally in your browsers
 
 ## References
 Ariely, D., & Kreisler, J. (2017). Dollars and sense: How we misthink money and how to spend smarter.; Lindstrom, S. (n.d.). The Minimalist Budget: A Practical Guide on How to Save Money, Spend Less and Live More With a Minimalist Lifestyle.
-A html website is designed with Gemini contributions.
+
 
 ## Contact & About
 
