@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think twice, Buy once.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige: #F5F0E1;
+    --beige-soft: #FAF7EF;
+    --lemon: #F7E859;
+    --pistachio: #B7D98A;
+    --black: #000000;
+    --radius: 6px;
+    --font-display: "DM Serif Display";
+    --font-body: "Calibri";
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--beige);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, .brand, .kpi strong {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--black);
+  }
+
+  p, small, span, div, li, label, input, select, textarea, button, summary, details, footer {
+    font-family: var(--font-body);
+  }
+
+  .topbar {
+    background: var(--beige-soft);
+    border-bottom: 1px solid var(--black);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .topbar-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    text-decoration: none;
+    color: var(--black);
+    font-size: calc(1.45rem + 4pt);
+    line-height: 1.1;
+  }
+  .nav {
+    display: flex;
+    gap: 1.35rem;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    color: var(--black);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nav a:hover { text-decoration: underline; }
+
+  .portal-head {
+    background: var(--beige-soft);
+    border-bottom: 1px solid var(--black);
+    padding: 3.5rem 1.5rem 0;
+  }
+  .portal-head-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .portal-head h1 {
+    margin: 0 0 0.75rem;
+    font-size: calc(clamp(2.3rem, 5vw, 3.1rem) + 2pt);
+    line-height: 1.08;
+  }
+  .portal-head p {
+    margin: 0 0 1.5rem;
+    max-width: 58ch;
+    font-size: 14.5px;
+  }
+  .chips-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    margin: 0 0 0.45rem;
+    opacity: 0.85;
+  }
+  .chips {
+    display: flex;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.5rem;
+  }
+  .chip {
+    background: var(--beige);
+    border: 1px solid var(--black);
+    color: var(--black);
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--pistachio);
+  }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+  }
+  section {
+    margin-bottom: 4.5rem;
+  }
+  section:last-child {
+    margin-bottom: 0;
+  }
+  #index {
+    margin-top: 0;
+  }
+  #index.is-collapsed #cards {
+    display: none;
+  }
+  .section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--black);
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.75rem;
+  }
+  .section-title h2 {
+    margin: 0;
+    font-size: calc(1.85rem + 1pt);
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-title-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  .section-title span {
+    font-size: 13.5px;
+  }
+  .toggle-all-btn {
+    padding: 0.25rem 0.65rem;
+    font-size: 12.5px;
+  }
+
+  .vstack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .dir-card {
+    background: var(--beige-soft);
+    border: 1px solid var(--black);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .tag-pill {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 0.16rem 0.55rem;
+    border-radius: 4px;
+    background: var(--pistachio);
+    border: 1px solid var(--black);
+  }
+  .dir-card h3 {
+    margin: 0;
+    font-size: calc(1.3rem + 1pt);
+  }
+  .dir-card p {
+    margin: 0;
+    font-size: 14.5px;
+  }
+  .dir-card details {
+    margin-top: 0.35rem;
+    border-top: 1px solid var(--black);
+    padding-top: 0.6rem;
+    font-size: 14px;
+  }
+  .dir-card summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .panel {
+    background: var(--beige-soft);
+    border: 1px solid var(--black);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .panel h3 {
+    margin: 0 0 1rem;
+    font-size: calc(1.35rem + 1pt);
+  }
+
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.48rem 0.7rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--black);
+    font-size: 13.5px;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+  .check-item[data-code="friction"] { background: var(--lemon); }
+  .check-item[data-code="value"] { background: var(--pistachio); }
+  .check-item[data-code="frame"] { background: var(--beige); }
+  .check-item input {
+    margin: 0.2rem 0 0;
+    width: 13px;
+    height: 13px;
+    flex: 0 0 auto;
+    accent-color: var(--black);
+    cursor: pointer;
+  }
+  .check-item small {
+    display: block;
+    font-size: 12.5px;
+    opacity: 0.9;
+    margin-top: 0.1rem;
+  }
+  .checklist-note {
+    margin: 0.55rem 0 0;
+    font-size: 12.5px;
+    opacity: 0.85;
+  }
+  .code-legend {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.85rem;
+    font-size: 13px;
+  }
+  .code-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    border: 1px solid var(--black);
+    display: inline-block;
+  }
+  .dot.friction { background: var(--lemon); }
+  .dot.value { background: var(--pistachio); }
+  .dot.frame { background: var(--beige); }
+
+  label.field {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin: 1rem 0 0.3rem;
+  }
+  label.field:first-of-type { margin-top: 0; }
+  input, select, textarea {
+    width: 100%;
+    font-size: 14px;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--black);
+    border-radius: var(--radius);
+    background: var(--beige);
+    color: var(--black);
+  }
+  button {
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--black);
+    background: var(--beige);
+    color: var(--black);
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { background: var(--lemon); }
+  button.primary {
+    background: var(--pistachio);
+    font-weight: 700;
+    width: 100%;
+    margin-top: 1.2rem;
+    padding: 0.7rem 1rem;
+  }
+  button.primary:disabled {
+    background: var(--lemon);
+    opacity: 0.72;
+    cursor: not-allowed;
+  }
+
+  .out {
+    margin-top: 1rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--black);
+    background: var(--pistachio);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .out.warn {
+    background: var(--lemon);
+  }
+
+  .gate-banner {
+    margin-bottom: 1rem;
+    padding: 0.58rem 0.78rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--black);
+    background: var(--lemon);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .gate-banner.ready {
+    background: var(--pistachio);
+  }
+
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .kpi {
+    background: var(--beige-soft);
+    border: 1px solid var(--black);
+    border-radius: var(--radius);
+    padding: 1rem 1.1rem;
+  }
+  .kpi span { display: block; font-size: 13px; }
+  .kpi strong { font-size: calc(1.7rem + 1pt); line-height: 1.2; }
+
+  .bar {
+    height: 10px;
+    background: var(--beige);
+    border: 1px solid var(--black);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0.65rem 0 1.25rem;
+  }
+  .bar div { height: 100%; width: 0; background: var(--pistachio); transition: width 0.3s; }
+  #donut {
+    width: 128px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--black);
+    margin: 0.75rem auto;
+    background: var(--beige);
+    mask: radial-gradient(transparent 58%, #000 59%);
+    -webkit-mask: radial-gradient(transparent 58%, #000 59%);
+  }
+  ul.plan-list { list-style: none; padding: 0; margin: 1rem 0 0; }
+  ul.plan-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--black);
+    font-size: 13.5px;
+  }
+
+  .notes-split {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .notes-split .panel.compact {
+    padding: 1.15rem 1.2rem;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .notes-split .panel.compact h3 {
+    font-size: calc(1.15rem + 1pt);
+    margin-bottom: 0.65rem;
+  }
+  .notes-split .panel.compact p {
+    margin: 0 0 0.55rem;
+    font-size: 13px;
+  }
+  .notes-split .panel.compact p:last-child { margin-bottom: 0; }
+
+  @media (max-width: 680px) {
+    .notes-split { grid-template-columns: 1fr; }
+  }
+
+  footer {
+    border-top: 1px solid var(--black);
+    background: var(--beige-soft);
+    padding: 2.25rem 1.5rem;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .footer-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    text-align: justify;
+    text-justify: inter-word;
+  }
+  .footer-col strong {
+    display: block;
+    font-size: 13.5px;
+    margin-bottom: 0.35rem;
+    text-align: left;
+  }
+  .footer-col p {
+    margin: 0 0 0.35rem;
+    font-size: 13px;
+  }
+  .footer-base {
+    max-width: 780px;
+    margin: 1.5rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--black);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 12.5px;
+  }
+
+  .print-title { display: none; }
+
+  @media print {
+    .topbar, .portal-head, #index, footer, #form button, #print, #exportChecklistPlanBtn, #exportBtn, #importBtn, #backupMsg, .plan-list button { display: none; }
+    body { background: #fff; }
+    .wrap { max-width: 100%; padding: 0; }
+    .print-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--black);
+    }
+    section { margin-bottom: 2rem; page-break-inside: avoid; }
+    .panel, .kpi { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">Think twice, Buy once.</a>
+    <nav class="nav">
+      <a href="#index">Guide</a>
+      <a href="#tools">Checks</a>
+      <a href="#plan">Plan</a>
+      <a href="#notes">Notes</a>
+    </nav>
+  </div>
+</header>
+
+<section class="portal-head">
+  <div class="portal-head-inner">
+    <h1>Planning your budget wisely can lift the weight off you.</h1>
+    <p>A quiet portal for comparing real prices, checking habit friction, and keeping money in durable or second-hand choices.</p>
+    <div class="chips-label">Browse trap categories</div>
+    <div class="chips" id="chips">
+      <button type="button" class="chip" data-cat="Pricing" aria-pressed="true">Pricing</button>
+      <button type="button" class="chip" data-cat="Psychology" aria-pressed="false">Psychology</button>
+      <button type="button" class="chip" data-cat="Second-hand" aria-pressed="false">Second-hand</button>
+      <button type="button" class="chip" data-cat="Friction" aria-pressed="false">Friction</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <h1 class="print-title" id="printTitle">Think twice, Buy once. Summary</h1>
+
+  <section id="index">
+    <div class="section-title">
+      <h2 id="patternsHeading" role="button" tabindex="0" aria-expanded="true">Patterns</h2>
+      <div class="section-title-meta">
+        <span id="dirCount"></span>
+        <button type="button" class="toggle-all-btn" id="toggleAllPatterns">Collapse</button>
+      </div>
+    </div>
+    <div class="vstack" id="cards"></div>
+  </section>
+
+  <section id="tools">
+    <div class="section-title">
+      <h2>Checks</h2>
+      <span>Controls your plan</span>
+    </div>
+    <div class="vstack">
+      <div class="panel">
+        <h3>Purchase checklist</h3>
+        <div class="code-legend">
+          <span><i class="dot frame"></i>Values and need</span>
+          <span><i class="dot value"></i>Price and reuse</span>
+          <span><i class="dot friction"></i>Brief pause</span>
+        </div>
+        <div class="checklist">
+          <label class="check-item" data-code="frame"><input type="checkbox" class="q"><div>1. Fits a real need and stated value<small>Minimalist budget: start from what you already use, not status.</small></div></label>
+          <label class="check-item" data-code="frame"><input type="checkbox" class="q"><div>2. Names one trade-off you accept<small>Dollars and Sense: opportunity cost makes the price concrete.</small></div></label>
+          <label class="check-item" data-code="value"><input type="checkbox" class="q"><div>3. Judged on final price, not % off<small>Dollars and Sense: crossed-out anchors distort value.</small></div></label>
+          <label class="check-item" data-code="value"><input type="checkbox" class="q"><div>4. Uses one money pool<small>Dollars and Sense: bonuses and gifts carry the same weight.</small></div></label>
+          <label class="check-item" data-code="value"><input type="checkbox" class="q"><div>5. Checked second-hand or repair first<small>Minimalist budget: reuse before buying new.</small></div></label>
+          <label class="check-item" data-code="friction"><input type="checkbox" class="q" id="pausePassed"><div>6. Passed a 24 to 48 hour pause<small>Minimalist budget: a short sleep-on-it window, not a month.</small></div></label>
+        </div>
+        <p class="checklist-note">(check to be able to add the item to the chart)</p>
+        <div class="out warn" id="answer">0/6: Blocked - tick at least 2 checks.</div>
+      </div>
+
+      <div class="panel">
+        <h3>Price comparison</h3>
+        <label class="field" for="oldPrice">Claimed original price (TL)</label>
+        <input id="oldPrice" type="number" min="0" placeholder="2000">
+        <label class="field" for="newPrice">Asked price now (TL)</label>
+        <input id="newPrice" type="number" min="0" placeholder="1200">
+        <label class="field" for="usedPrice">Typical second-hand price (TL)</label>
+        <input id="usedPrice" type="number" min="0" placeholder="800">
+        <div class="out" id="saving">Enter current and second-hand prices.</div>
+      </div>
+
+      <div class="panel">
+        <h3>Quality checks</h3>
+        <div class="checklist">
+          <label class="check-item" data-code="value"><input type="checkbox" class="s"><div>Solid build and clean condition<small>Seams, joints, and core parts hold up now.</small></div></label>
+          <label class="check-item" data-code="friction"><input type="checkbox" class="s"><div>Parts and repairs are accessible<small>Avoids early replacement from one minor fault.</small></div></label>
+          <label class="check-item" data-code="frame"><input type="checkbox" class="s"><div>Expected to outlast trends<small>Stays useful after novelty wears off.</small></div></label>
+          <label class="check-item" data-code="value"><input type="checkbox" class="s"><div>Seller states flaws plainly<small>Honest limits signal fairer pricing.</small></div></label>
+        </div>
+        <p class="checklist-note">(check to be able to add the item to the chart)</p>
+        <div class="out warn" id="score">0/4: Low trust - next item gets Q:0/4.</div>
+      </div>
+
+      <div class="panel">
+        <h3>Quick scenario</h3>
+        <p id="story" style="margin:0 0 0.85rem; font-weight:600;"></p>
+        <div id="choices" style="display:flex; flex-wrap:wrap; gap:0.45rem;"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; margin-top:0.9rem;">
+          <div class="out" id="feedback" style="margin:0; flex:1;">Pick an answer.</div>
+          <button type="button" id="next">Next</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <div class="section-title">
+      <h2>Plan</h2>
+      <span>Local storage</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Left</span><strong id="left">0 TL</strong></div>
+      <div class="kpi"><span>Second-hand</span><strong id="share">0%</strong></div>
+      <div class="kpi"><span>Items</span><strong id="count">0</strong></div>
+    </div>
+    <div class="vstack">
+      <form class="panel" id="form">
+        <h3>Add item</h3>
+        <div class="gate-banner" id="gateBanner">Stage: Blocked - 0/6 purchase checks ticked.</div>
+        <label class="field" for="budget">Monthly budget (TL)</label>
+        <input id="budget" type="number" min="0" placeholder="0">
+        <label class="field" for="wage">Hourly income (TL, optional)</label>
+        <input id="wage" type="number" min="0" placeholder="0">
+        <label class="field" for="item">Item</label>
+        <input id="item" required placeholder="Desk lamp">
+        <label class="field" for="price">Price (TL)</label>
+        <input id="price" required type="number" min="0" placeholder="0">
+        <label class="field" for="type">Condition</label>
+        <select id="type"><option>Second-hand</option><option>New</option></select>
+        <label class="field" for="cat">Category</label>
+        <select id="cat">
+          <option>Home</option>
+          <option>Clothes</option>
+          <option>Tech</option>
+          <option>Books</option>
+          <option value="Other">Other</option>
+        </select>
+        <div id="customCatWrap" style="display:none;">
+          <label class="field" for="customCat">Custom category name</label>
+          <input id="customCat" placeholder="Kitchen, Fitness, Lab...">
+        </div>
+        <div id="pauseWrap">
+          <label class="field" for="days">Pause window (set by checklist)</label>
+          <select id="days" disabled>
+            <option value="0">0h: Approved (no wait)</option>
+            <option value="2">48h: Short pause (4-5/6)</option>
+            <option value="1" selected>24h: Sleep on it (2-3/6)</option>
+          </select>
+        </div>
+        <button class="primary" id="submitBtn" type="submit" disabled>Blocked - tick 2+ purchase checks</button>
+      </form>
+
+      <div class="panel">
+        <h3>Overview</h3>
+        <div id="summary" style="font-weight:600;"></div>
+        <div class="bar"><div id="fill"></div></div>
+        <div id="donut" role="img" aria-label="Spending by category"></div>
+        <div id="legend" style="text-align:center; font-size:13.5px;"></div>
+        <div class="chips" id="filters" style="margin-top:1.1rem; padding-bottom:0;">
+          <button type="button" class="chip" aria-pressed="true">All</button>
+          <button type="button" class="chip" aria-pressed="false">Second-hand</button>
+          <button type="button" class="chip" aria-pressed="false">New</button>
+        </div>
+        <ul class="plan-list" id="list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="section-title">
+      <h2>Notes</h2>
+      <span>Goal, safety, and contact</span>
+    </div>
+    <div class="vstack">
+      <div class="panel">
+        <h3>Goal</h3>
+        <label class="field" for="values">Top 3 values</label>
+        <input id="values" placeholder="family, health, learning">
+        <label class="field" for="goalText">Measurable target</label>
+        <textarea id="goalText" rows="2" placeholder="Buy 2 second-hand items this month"></textarea>
+        <label class="field" for="goalDate">Date</label>
+        <input id="goalDate" type="date">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:1rem;">
+          <button type="button" id="print">Print summary</button>
+          <button type="button" id="exportChecklistPlanBtn">Export checklist &amp; plan</button>
+          <button type="button" id="exportBtn">Export backup (.json)</button>
+          <button type="button" id="importBtn">Import backup</button>
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none;">
+        </div>
+        <div class="out" id="backupMsg" style="display:none;"></div>
+      </div>
+
+      <div class="notes-split">
+        <div class="panel compact">
+          <h3>Safety</h3>
+          <p><strong>Message:</strong> Check history: doubt steep drops.</p>
+          <p><strong>Pay:</strong> Inspect first: skip deposits.</p>
+          <p><strong>Checkout:</strong> Use escrow: keep codes private.</p>
+        </div>
+
+        <div class="panel compact">
+          <h3>Contact and about</h3>
+          <p><strong>Owner:</strong> Busra Palaz (Ankara, Turkey)</p>
+          <p><strong>Contact:</strong> busrapalaz.00@gmail.com</p>
+          <p><strong>About:</strong> Single-file decision portal built to pair behavioral pricing checks with practical second-hand planning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <strong>Scope and method</strong>
+      <p>Focuses on short sleep-on-it pauses (24-48h), anchor checks, and reuse ratios rather than rigid multi-week lockouts.</p>
+    </div>
+    <div class="footer-col">
+      <strong>Privacy and storage</strong>
+      <p>All budget items, values, and goals stay inside your browser localStorage. Nothing is uploaded to a server.</p>
+    </div>
+    <div class="footer-col">
+      <strong>References</strong>
+      <p>Ariely, D., &amp; Kreisler, J. (2017). <em>Dollars and sense: How we misthink money and how to spend smarter</em>. HarperCollins; Minimalist Budget Guide. (n.d.). <em>The minimalist budget: Practical spending and reuse framework</em>. Local reference.</p>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>Planning your budget wisely can lift the weight off you.</span>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const traps = [
+  ["Relativity", "Pricing", "A big discount makes a price look good.", "Compare final prices, not % off."],
+  ["Lost alternatives", "Psychology", "We overlook what else that money could buy.", "Name one thing you give up."],
+  ["Mental accounting", "Psychology", "Bonus or gift cash feels looser.", "Treat all money as one pool."],
+  ["Painless paying", "Friction", "One-click checkout hides the cost.", "State the price out loud first."],
+  ["Anchoring", "Pricing", "The first number pulls the estimate.", "Check fair baselines before browsing."],
+  ["Ownership", "Second-hand", "We overvalue what we already own.", "Look at comparable sold listings."],
+  ["Fairness and effort", "Pricing", "Visible effort can mask a markup.", "Judge usefulness over theater."],
+  ["Fancy words", "Second-hand", "Stories inflate perceived worth.", "Read only specs and flaws."],
+  ["Expectations", "Psychology", "Labels shift how quality feels.", "Test without branding when possible."],
+  ["Self-control", "Friction", "Now outweighs later.", "Set rules before you shop."]
+];
+
+let activeCat = "Pricing";
+let patternsCollapsed = false;
+
+function setPatternsCollapsed(collapsed) {
+  patternsCollapsed = collapsed;
+  $("index").classList.toggle("is-collapsed", collapsed);
+  $("patternsHeading").setAttribute("aria-expanded", String(!collapsed));
+  $("toggleAllPatterns").textContent = collapsed ? "Expand" : "Collapse";
+}
+
+$("toggleAllPatterns").onclick = () => setPatternsCollapsed(!patternsCollapsed);
+$("patternsHeading").onclick = () => setPatternsCollapsed(!patternsCollapsed);
+$("patternsHeading").onkeydown = e => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    setPatternsCollapsed(!patternsCollapsed);
+  }
+};
+
+function renderTraps() {
+  const list = traps.filter(([, cat]) => cat === activeCat);
+  $("dirCount").textContent = `${list.length} items`;
+  $("cards").replaceChildren(...list.map(([name, cat, trap, way]) => {
+    const d = document.createElement("article");
+    d.className = "dir-card";
+    d.innerHTML = `<span class="tag-pill">${cat}</span><h3>${name}</h3><p>${trap}</p>
+      <details><summary>Countermeasure</summary><p style="margin-top:0.4rem;">${way}</p></details>`;
+    return d;
+  }));
+}
+
+document.querySelectorAll("#chips .chip").forEach(btn => btn.onclick = () => {
+  activeCat = btn.dataset.cat;
+  document.querySelectorAll("#chips .chip").forEach(b => b.setAttribute("aria-pressed", b === btn));
+  renderTraps();
+});
+renderTraps();
+
+const stories = [
+  ["A jacket says 2000 TL crossed out, now 1200 TL.", "Relativity"],
+  ["Gift money goes straight to headphones without a pause.", "Mental accounting"],
+  ["Asking 900 TL for a chair that usually sells for 400 TL.", "Ownership"],
+  ["A 5000 TL opening quote makes 4000 TL feel cheap.", "Anchoring"]
+];
+let turn = 0;
+function showStory() {
+  $("story").textContent = stories[turn][0];
+  $("feedback").textContent = "Pick an answer.";
+  $("feedback").className = "out";
+}
+stories.map(s => s[1]).sort().forEach(name => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = name;
+  b.onclick = () => {
+    const ok = name === stories[turn][1];
+    $("feedback").textContent = ok ? "Correct." : "Try again.";
+    $("feedback").className = ok ? "out" : "out warn";
+  };
+  $("choices").append(b);
+});
+$("next").onclick = () => { turn = (turn + 1) % stories.length; showStory(); };
+showStory();
+
+const boxes = document.querySelectorAll(".q");
+const marks = document.querySelectorAll(".s");
+
+function updateChecklistGate() {
+  const qCount = [...boxes].filter(b => b.checked).length;
+  const sCount = [...marks].filter(x => x.checked).length;
+  const pauseDone = $("pausePassed").checked;
+  const btn = $("submitBtn");
+  const banner = $("gateBanner");
+  const daysSelect = $("days");
+  const pauseWrap = $("pauseWrap");
+  const trustLabel = sCount >= 3 ? "High trust" : sCount === 2 ? "Medium trust" : "Low trust";
+
+  if (qCount < 2) {
+    $("answer").textContent = `${qCount}/6: Blocked - need ${2 - qCount} more check(s).`;
+    $("answer").className = "out warn";
+    pauseWrap.style.display = "block";
+    daysSelect.value = "1";
+    btn.disabled = true;
+    btn.textContent = "Blocked - tick 2+ purchase checks";
+    banner.textContent = `Stage: Blocked - ${qCount}/6 purchase checks ticked.`;
+    banner.className = "gate-banner";
+  } else if (pauseDone) {
+    $("answer").textContent = `${qCount}/6: Pause already passed - ready to add.`;
+    $("answer").className = "out";
+    pauseWrap.style.display = "none";
+    daysSelect.value = "0";
+    btn.disabled = false;
+    btn.textContent = "Add to plan";
+    banner.textContent = `Stage: Ready (no wait needed) - ${trustLabel} (Q:${qCount}/6, S:${sCount}/4).`;
+    banner.className = "gate-banner ready";
+  } else if (qCount < 4) {
+    $("answer").textContent = `${qCount}/6: 24h pause - sleep on it.`;
+    $("answer").className = "out warn";
+    pauseWrap.style.display = "block";
+    daysSelect.value = "1";
+    btn.disabled = false;
+    btn.textContent = "Queue with 24h pause";
+    banner.textContent = `Stage: 24h pause - ${trustLabel} (Q:${qCount}/6, S:${sCount}/4).`;
+    banner.className = "gate-banner";
+  } else {
+    $("answer").textContent = `${qCount}/6: 48h pause - short check.`;
+    $("answer").className = "out";
+    pauseWrap.style.display = "block";
+    daysSelect.value = "2";
+    btn.disabled = false;
+    btn.textContent = "Queue with 48h pause";
+    banner.textContent = `Stage: 48h pause - ${trustLabel} (Q:${qCount}/6, S:${sCount}/4).`;
+    banner.className = "gate-banner ready";
+  }
+
+  $("score").textContent = `${sCount}/4: ${trustLabel} - next item gets Q:${sCount}/4.`;
+  $("score").className = sCount >= 3 ? "out" : "out warn";
+}
+boxes.forEach(box => box.onchange = updateChecklistGate);
+marks.forEach(m => m.onchange = updateChecklistGate);
+updateChecklistGate();
+
+$("oldPrice").oninput = $("newPrice").oninput = $("usedPrice").oninput = () => {
+  const old = Number($("oldPrice").value), now = Number($("newPrice").value), used = Number($("usedPrice").value);
+  if (!now || !used) { $("saving").textContent = "Enter current and second-hand prices."; $("saving").className = "out"; return; }
+  let t = now > used ? `Second-hand is ${now - used} TL cheaper.` : "Not above second-hand baseline.";
+  if (old > now) t += ` (${Math.round((old - now) / old * 100)}% anchor ignored)`;
+  $("saving").textContent = t;
+  $("saving").className = now > used ? "out warn" : "out";
+};
+
+$("cat").onchange = () => {
+  const isOther = $("cat").value === "Other";
+  $("customCatWrap").style.display = isOther ? "block" : "none";
+  $("customCat").required = isOther;
+};
+
+let data = { budget: 0, wage: "", values: "", goalText: "", goalDate: "", items: [] };
+try {
+  const saved = JSON.parse(localStorage.getItem("thinkTwiceBuyOnceVertical"));
+  if (saved && typeof saved === "object") data = { ...data, ...saved, items: Array.isArray(saved.items) ? saved.items : [] };
+} catch (e) {}
+
+const baseColors = { Home: "#000000", Clothes: "#B7D98A", Tech: "#F7E859", Books: "#D8D0B8" };
+const extraPalette = ["#8FB8A2", "#E6B85C", "#6E7F8D", "#C89D7C"];
+let filter = "All";
+let lastItemName = "";
+
+function colorForCat(cat) {
+  if (baseColors[cat]) return baseColors[cat];
+  let hash = 0;
+  for (let i = 0; i < cat.length; i++) hash = (hash * 31 + cat.charCodeAt(i)) >>> 0;
+  return extraPalette[hash % extraPalette.length];
+}
+
+function dashboard(total) {
+  const used = data.items.filter(i => i.type === "Second-hand").length;
+  $("left").textContent = `${data.budget - total} TL`;
+  $("share").textContent = `${data.items.length ? Math.round(used / data.items.length * 100) : 0}%`;
+  $("count").textContent = data.items.length;
+  const cats = [...new Set(data.items.map(i => i.cat))];
+  let start = 0; const parts = [], names = [];
+  for (const cat of cats) {
+    const sum = data.items.filter(i => i.cat === cat).reduce((s, i) => s + i.price, 0);
+    if (!sum || !total) continue;
+    const end = start + sum / total * 100;
+    parts.push(`${colorForCat(cat)} ${start}% ${end}%`);
+    names.push(`${cat}: ${sum} TL`);
+    start = end;
+  }
+  $("donut").style.background = parts.length ? `conic-gradient(${parts})` : "var(--beige)";
+  $("legend").textContent = names.join(" : ") || "No items yet.";
+}
+
+function waiting(item) {
+  let t = "";
+  const code = Number(item.days ?? 1);
+  if (code === 0) {
+    t += " : approved (no wait)";
+  } else if (item.added) {
+    const hours = code === 2 ? 48 : 24;
+    const d = new Date(item.added + hours * 3600000);
+    t += d > new Date() ? ` : pause ${hours}h` : " : ready";
+  }
+  if (data.wage) t += ` (${(item.price / data.wage).toFixed(1)}h)`;
+  if (typeof item.quality === "number") t += ` : Q:${item.quality}/4`;
+  return t;
+}
+
+document.querySelectorAll("#filters .chip").forEach(b => b.onclick = () => {
+  filter = b.textContent;
+  document.querySelectorAll("#filters .chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  show();
+});
+
+function syncInputsFromData() {
+  $("budget").value = data.budget || "";
+  ["wage", "values", "goalText", "goalDate"].forEach(id => {
+    $(id).value = data[id] || "";
+  });
+}
+
+function show() {
+  const total = data.items.reduce((s, i) => s + Number(i.price || 0), 0);
+  $("summary").textContent = `${total} TL / ${data.budget} TL` + (total > data.budget ? " (over budget)" : "");
+  $("fill").style.width = Math.min(100, data.budget ? total / data.budget * 100 : 0) + "%";
+  $("fill").style.background = total > data.budget ? "var(--lemon)" : "var(--pistachio)";
+  $("list").replaceChildren(...data.items.filter(i => filter === "All" || i.type === filter).map(i => {
+    const li = document.createElement("li");
+    const span = document.createElement("span");
+    span.textContent = `${i.name} (${i.type}, ${i.cat}): ${i.price} TL${waiting(i)}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Remove";
+    btn.onclick = () => { data.items.splice(data.items.indexOf(i), 1); show(); };
+    li.append(span, btn);
+    return li;
+  }));
+  dashboard(total);
+  try { localStorage.setItem("thinkTwiceBuyOnceVertical", JSON.stringify(data)); } catch (e) {}
+}
+
+function activePrintTitle() {
+  const typed = $("item").value.trim();
+  const saved = data.items.length ? data.items[data.items.length - 1].name : "";
+  return typed || lastItemName || saved || "Think twice, Buy once. Summary";
+}
+
+function slugifyName(name) {
+  return (name || "summary")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "summary";
+}
+
+function showBackupMsg(text, warn = false) {
+  const el = $("backupMsg");
+  el.style.display = "block";
+  el.className = warn ? "out warn" : "out";
+  el.textContent = text;
+}
+
+function applyChecklistFlags(list, targetNodeList) {
+  if (!Array.isArray(list)) return;
+  targetNodeList.forEach((input, idx) => {
+    if (list[idx] && typeof list[idx].checked === "boolean") {
+      input.checked = list[idx].checked;
+    }
+  });
+}
+
+["wage", "values", "goalText", "goalDate"].forEach(id => {
+  $(id).oninput = () => { data[id] = $(id).value; show(); };
+});
+
+$("print").onclick = () => {
+  const title = activePrintTitle();
+  const prevDocTitle = document.title;
+  $("printTitle").textContent = title;
+  document.title = title;
+  window.print();
+  document.title = prevDocTitle;
+};
+window.addEventListener("beforeprint", () => {
+  $("printTitle").textContent = activePrintTitle();
+});
+
+$("exportChecklistPlanBtn").onclick = () => {
+  const title = activePrintTitle();
+  const checklistItems = [...document.querySelectorAll(".checklist .check-item")].map((el, idx) => {
+    const input = el.querySelector("input");
+    const label = el.querySelector("div")?.firstChild?.textContent?.trim() || `Check ${idx + 1}`;
+    const group = input?.classList.contains("s") ? "quality" : "purchase";
+    return { group, label, checked: Boolean(input?.checked) };
+  });
+
+  const payload = {
+    brand: "Think twice, Buy once.",
+    type: "think-twice-buy-once-checklist-plan",
+    title,
+    exportedAt: new Date().toISOString(),
+    purchaseChecklist: {
+      checkedCount: [...boxes].filter(b => b.checked).length,
+      total: boxes.length,
+      pausePassed: Boolean($("pausePassed").checked),
+      items: checklistItems.filter(c => c.group === "purchase")
+    },
+    qualityChecks: {
+      checkedCount: [...marks].filter(m => m.checked).length,
+      total: marks.length,
+      items: checklistItems.filter(c => c.group === "quality")
+    },
+    plan: {
+      budget: Number(data.budget) || 0,
+      wage: data.wage || "",
+      items: data.items
+    }
+  };
+
+  const fileSlug = slugifyName(title);
+  const dateStamp = new Date().toISOString().slice(0, 10);
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `think-twice-buy-once-checklist-plan-${fileSlug}-${dateStamp}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showBackupMsg(`Exported checklist & plan as ${a.download}.`);
+};
+
+$("exportBtn").onclick = () => {
+  const fullPayload = {
+    brand: "Think twice, Buy once.",
+    type: "think-twice-buy-once-full-backup",
+    exportedAt: new Date().toISOString(),
+    ...data
+  };
+  const blob = new Blob([JSON.stringify(fullPayload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `think-twice-buy-once-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showBackupMsg("Backup downloaded (.json).");
+};
+
+$("importBtn").onclick = () => $("importFile").click();
+
+$("importFile").onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      const isChecklistPlan = parsed && parsed.plan && Array.isArray(parsed.plan.items);
+      const source = isChecklistPlan ? parsed.plan : parsed;
+      if (!source || typeof source !== "object" || !Array.isArray(source.items)) {
+        throw new Error("Invalid format");
+      }
+
+      data = {
+        budget: Number(source.budget) || 0,
+        wage: source.wage ?? "",
+        values: isChecklistPlan ? (data.values || "") : (source.values ?? ""),
+        goalText: isChecklistPlan ? (data.goalText || "") : (source.goalText ?? ""),
+        goalDate: isChecklistPlan ? (data.goalDate || "") : (source.goalDate ?? ""),
+        items: source.items
+      };
+
+      if (isChecklistPlan) {
+        applyChecklistFlags(parsed.purchaseChecklist?.items, boxes);
+        applyChecklistFlags(parsed.qualityChecks?.items, marks);
+        if (typeof parsed.title === "string" && parsed.title !== "Think twice, Buy once. Summary") {
+          lastItemName = parsed.title;
+        }
+        updateChecklistGate();
+      }
+
+      syncInputsFromData();
+      show();
+      showBackupMsg(`Restored ${data.items.length} item(s) and updated plan/notes.`);
+    } catch (err) {
+      showBackupMsg("Could not read backup file. Please select a valid Think twice, Buy once. .json file.", true);
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+};
+
+$("budget").oninput = () => { data.budget = Number($("budget").value) || 0; show(); };
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const qCount = [...boxes].filter(b => b.checked).length;
+  if (qCount < 2) return;
+  const sCount = [...marks].filter(x => x.checked).length;
+  const chosenCat = $("cat").value === "Other"
+    ? ($("customCat").value.trim() || "Other")
+    : $("cat").value;
+  const itemName = $("item").value.trim();
+  lastItemName = itemName;
+  data.items.push({
+    name: itemName,
+    price: Number($("price").value),
+    type: $("type").value,
+    cat: chosenCat,
+    added: Date.now(),
+    days: $("pausePassed").checked ? 0 : Number($("days").value),
+    quality: sCount
+  });
+  $("item").value = $("price").value = $("customCat").value = "";
+  show();
+};
+
+syncInputsFromData();
+show();
+</script>
+</body>
+</html>
